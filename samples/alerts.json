@@ -1,0 +1,10 @@
+{
+  "note": "Synthetic alerts. Hosts and accounts are lab names; addresses are documentation values.",
+  "alerts": [
+    {"type": "phishing_click", "subject": "alice", "analyst": "analyst.one"},
+    {"type": "account_compromise", "subject": "svc-backup", "analyst": "analyst.one"},
+    {"type": "malware_on_host", "subject": "ws-204", "analyst": "analyst.two"},
+    {"type": "malware_on_host", "subject": "dc-01", "analyst": "analyst.two"},
+    {"type": "password_spray", "subject": "203.0.113.50", "analyst": "analyst.three"}
+  ]
+}

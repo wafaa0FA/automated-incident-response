@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Response</title>
+<style>
+:root { --bg:#f6f7f9; --fg:#1d2330; --muted:#5b6475; --card:#fff; --line:#9aa3b2; --accent:#1f6feb; --bad:#b42318; --ok:#3f6212; --warn:#b45309; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1420; --fg:#e6e9ef; --muted:#9aa3b2; --card:#171e2e; --line:#4b5568; --accent:#6ea8fe; --bad:#f97066; --ok:#a3e635; --warn:#f0b429; } }
+:root[data-theme="dark"] { --bg:#0f1420; --fg:#e6e9ef; --muted:#9aa3b2; --card:#171e2e; --line:#4b5568; --accent:#6ea8fe; --bad:#f97066; --ok:#a3e635; --warn:#f0b429; }
+body { margin:0; font:15px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+header { padding:16px; border-bottom:1px solid var(--line); }
+h1 { font-size:1.25rem; margin:0; } h2 { font-size:1rem; margin:0 0 8px; }
+main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:16px; padding:16px; }
+@media (max-width:860px) { main { grid-template-columns:1fr; } }
+section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; min-width:0; }
+.tw { overflow-x:auto; max-width:100%; }
+table { width:100%; border-collapse:collapse; font-size:.85rem; }
+th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+td.nw, th.nw { white-space:nowrap; }
+input, textarea, button, select { font:inherit; padding:6px 8px; border-radius:6px; border:1px solid var(--line); background:var(--card); color:var(--fg); max-width:100%; }
+button { cursor:pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; }
+.legend { color:var(--muted); font-size:.85rem; }
+.bad { color:var(--bad); font-weight:600; } .ok { color:var(--ok); } .warn { color:var(--warn); font-weight:600; }
+.step { border-left:3px solid var(--line); padding:4px 8px; margin:6px 0; }
+.step.contain { border-color:var(--warn); } .step.human { border-color:var(--accent); }
+.audit { font-size:.8rem; color:var(--muted); }
+#msg { color:var(--muted); font-size:.85rem; min-height:1.2em; padding:0 16px; }
+.msg-bad { color:var(--bad) !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Automated Incident Response</h1>
+  <p class="legend">Playbooks run as far as they can on their own. Containment steps need an approver who did not open the incident. Actions are simulated: nothing here changes a real account, host or firewall.</p>
+</header>
+<main>
+  <div style="display:grid;gap:16px;align-content:start">
+    <section aria-labelledby="open-h">
+      <h2 id="open-h">Open an incident</h2>
+      <div class="row"><label for="analyst">Analyst</label><input id="analyst" maxlength="80" value="analyst.one" size="14"></div>
+      <div class="row"><label for="type">Alert</label>
+        <select id="type"><option value="phishing_click">phishing click</option><option value="account_compromise">account compromise</option><option value="malware_on_host">malware on host</option><option value="password_spray">password spray</option></select></div>
+      <div class="row"><label for="subject">Subject</label><input id="subject" maxlength="120" value="alice" size="18"><button id="open">Open</button></div>
+      <p class="legend">Protected assets (for example dc-01) are always escalated to a person for containment.</p>
+    </section>
+    <section aria-labelledby="list-h">
+      <h2 id="list-h">Incidents</h2>
+      <div class="tw"><table><thead><tr><th class="nw">#</th><th>Title</th><th>Subject</th><th class="nw">Severity</th><th class="nw">Status</th></tr></thead><tbody id="list"></tbody></table></div>
+      <p class="legend" id="metrics"></p>
+    </section>
+  </div>
+  <section aria-labelledby="detail-h">
+    <h2 id="detail-h">Incident detail</h2>
+    <p class="legend" id="empty">Open or select an incident to see its playbook, approvals and audit trail.</p>
+    <div id="detail" hidden></div>
+  </section>
+</main>
+<p id="msg" role="status" aria-live="polite"></p>
+<script src="/static/app.js"></script>
+</body>
+</html>
